@@ -80,6 +80,12 @@ export const books: Book[] = [
     praise: [
       {
         quote:
+          "The ABCs of GIS is a charming and playful take on the vocabulary of geographic information systems. Children will gravitate toward the simple, primary color pictures. It’s a delightful addition to any GIS professional’s bookshelf and a fun way to share a love of geography and maps with the next generation!",
+        name: "Gretchen P.",
+        role: "Cartographer",
+      },
+      {
+        quote:
           "I love this book! What a smart and fun way to teach our children the alphabet and map skills. The book is simply written using colorful symbols and definitions.",
         name: "Deanna C.",
         role: "Elementary Teacher",
