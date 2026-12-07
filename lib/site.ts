@@ -2,7 +2,7 @@
 // replace them with the real value and the page updates everywhere.
 
 export const SITE_URL = "https://www.timothyhales.com";
-export const SITE_TITLE = "Timothy Hales | Educator, Author, and Innovator";
+export const SITE_TITLE = "Timothy Hales | GIS Educator and Children's Author";
 export const SITE_DESCRIPTION =
   "Twenty years in the GIS industry, developing training that helps people learn GIS software. Author of ABCs of GIS.";
 
@@ -40,6 +40,8 @@ export type Book = {
   samplePages: string[];
   /** Book-page accent colors, taken from the cover. */
   colors: { bg: string; ink: string; accent: string };
+  /** Search title (used as-is, no suffix), description, and extra schema.org Book fields. */
+  seo: { title: string; description: string; ld: Record<string, unknown> };
   /** Reader quotes, shown on the book page. Only add ones the person agreed to share. */
   praise?: { quote: string; name: string; role: string }[];
   /** `link` is appended to the answer as an inline link. */
@@ -62,6 +64,19 @@ export const books: Book[] = [
       "Teachers and librarians introducing geography and technology",
       "GIS professionals who want to share what they do with the kids in their life",
     ],
+    seo: {
+      title: "ABCs of GIS: An Alphabet Book About Maps for Kids",
+      description:
+        "ABCs of GIS is an A-to-Z picture book for ages 3–5 that introduces kids to maps, data, and the technology behind them. Paperback and Kindle on Amazon.",
+      ld: {
+        isbn: "9798170077441",
+        bookFormat: "https://schema.org/Paperback",
+        numberOfPages: 36,
+        typicalAgeRange: "3-5",
+        datePublished: "2026-11-18",
+        sameAs: ["https://www.amazon.com/dp/B0HNN3GMTY", "https://www.amazon.com/dp/B0HRQNDB6D"],
+      },
+    },
     praise: [
       {
         quote:

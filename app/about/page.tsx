@@ -1,17 +1,20 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { pageMeta } from "@/lib/seo";
 import SiteShell from "@/components/SiteShell";
 import BookNews from "@/components/BookNews";
 
 // Personal About page, in first person. The printed book bio lives in the
 // books themselves; keep this page about Timothy, not the book.
 
-export const metadata: Metadata = {
-  title: "About",
+export const metadata: Metadata = pageMeta({
+  title: "About Timothy Hales",
   description:
     "Geospatial educator and author of ABCs of GIS. Husband, father of four, ultrarunner, and lover of Snoopy.",
-};
+  path: "/about",
+  absolute: true,
+});
 
 export default function AboutPage() {
   return (

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import SiteShell from "@/components/SiteShell";
+import { JsonLd, bookLd, pageMeta } from "@/lib/seo";
 import BookNews from "@/components/BookNews";
 import { BookCover, BuyButtons, Praise, PreorderButton, SamplePages } from "@/components/BookBits";
 import { books, getBook, isReleased } from "@/lib/site";
@@ -19,7 +20,13 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const book = getBook((await params).slug);
   if (!book) return {};
-  return { title: book.title, description: book.short };
+  return pageMeta({
+    title: book.seo.title,
+    description: book.seo.description,
+    path: `/books/${book.slug}`,
+    absolute: true,
+    ownImage: true,
+  });
 }
 
 export default async function BookPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -34,6 +41,7 @@ export default async function BookPage({ params }: { params: Promise<{ slug: str
 
   return (
     <SiteShell>
+      <JsonLd data={bookLd(book)} />
       <div style={vars}>
         <section className="section book-hero">
           <div className="wrap">

@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import SiteShell from "@/components/SiteShell";
 import { AMAZON_AUTHOR_URL, EMAIL, LINKEDIN_URL } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description: "Get in touch with Timothy Hales by email or on LinkedIn.",
-};
+export const metadata: Metadata = pageMeta({
+  title: "Contact Timothy Hales",
+  description: "Get in touch with Timothy Hales by email, on LinkedIn, or through his Amazon author page.",
+  path: "/contact",
+  absolute: true,
+});
 
 export default function ContactPage() {
   return (

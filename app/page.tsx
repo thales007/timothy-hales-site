@@ -1,15 +1,21 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import SiteShell from "@/components/SiteShell";
 import Hero from "@/components/Hero";
 import BookNews from "@/components/BookNews";
 import { BookActions, BookCover } from "@/components/BookBits";
 import { books } from "@/lib/site";
+import { JsonLd, personLd } from "@/lib/seo";
+
+// Title, description, and link preview come from the root layout.
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default function Home() {
   const featured = books[0];
 
   return (
     <SiteShell>
+      <JsonLd data={personLd} />
       <Hero />
 
       <section className="section section--sand">

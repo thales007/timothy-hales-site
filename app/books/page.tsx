@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { pageMeta } from "@/lib/seo";
 import SiteShell from "@/components/SiteShell";
 import BookNews from "@/components/BookNews";
 import { BookActions, BookCover } from "@/components/BookBits";
@@ -7,10 +8,11 @@ import { books } from "@/lib/site";
 
 // /books is printed in the books' author bio. Keep this URL permanent.
 
-export const metadata: Metadata = {
-  title: "Books",
-  description: "Books by Timothy Hales, starting with ABCs of GIS.",
-};
+export const metadata: Metadata = pageMeta({
+  title: "Children's Books About Maps and GIS",
+  description: "Books by Timothy Hales that help young readers discover maps and GIS, starting with ABCs of GIS.",
+  path: "/books",
+});
 
 export default function BooksPage() {
   return (

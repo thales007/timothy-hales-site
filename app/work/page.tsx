@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { pageMeta } from "@/lib/seo";
 import SiteShell from "@/components/SiteShell";
 
 // Sourced from Timothy's resume. Public-facing only: no internal project
 // names, systems, or confidential details. Do not list GISP.
 
-export const metadata: Metadata = {
-  title: "Work",
+export const metadata: Metadata = pageMeta({
+  title: "GIS Training and Education Experience",
   description:
     "Over two decades in geospatial technology, most of them at Esri: GIS software training, Esri Community management, and technical support.",
-};
+  path: "/work",
+});
 
 const employers = [
   {
